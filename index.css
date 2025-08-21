@@ -1,0 +1,645 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f1ecec;
+  color: #222020;
+  line-height: 1.6;
+}
+
+header {
+  background: #111;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 16px;
+  font-weight: bold;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #00bcd4;
+}
+
+/* Hamburger icon */
+.hamburger {
+  width: 25px;
+  height: 15px;
+  position: relative;
+  cursor: pointer;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hamburger span {
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: 0.4s ease;
+}
+/* Animate to X */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(2px, 4px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -7px);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-content {
+  background: linear-gradient(rgba(255, 255, 255, 0), rgba(0, 204, 255, 0.418));
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+  min-height: 90vh;
+  gap: 40px;
+  row-gap: 50px;
+  align-items: center;
+  padding: 10px 50px;
+}
+
+
+.hero1-content {
+  animation: scaleIn 1.5s;
+  height: min-content;
+  display: flex;
+  flex-direction: column;
+  min-width: 360px;
+  flex: 1;
+}
+
+#img1 {
+  flex: 1;
+  opacity: 0;
+  max-width: 500px;
+  min-width: 380px;
+  height: max-content;
+  border-radius: 30px 0;
+  transition: 0.5s;
+  animation: scaleIn 2s forwards;
+  animation-delay: 0.5s;
+}
+
+img #img1:hover {
+  transform: translateY(15px);
+  transition: 0.5s;
+}
+
+.hero1-content h2 {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+  animation-delay: 1s;
+  font-size: 55px;
+}
+
+.hero1-content span {
+  color: rgb(0, 89, 255);
+  font-size: 58px;
+}
+
+.hero1-content .btn {
+  width: fit-content;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  background-color: #00bcd4;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #0066ff;
+  transition: 0.5s;
+  transform: scale(1.08);
+  box-shadow: 1px 1px 10px rgb(0, 0, 0);
+}
+
+.content {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.light-bg {
+  background-color: #fff;
+}
+
+.counters-section {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.counters-section-h2 {
+  opacity: 0;
+  font-size: 40px;
+  transform: translateY(40px);
+}
+
+.counters-section-h2.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: 1.5s;
+}
+
+.counter-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flex-3,
+.flex-4 {
+  display: flex;
+  flex-direction: row;
+
+  flex-wrap: wrap;
+  gap: 40px;
+  row-gap: 50px;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.flex-3 li,
+.flex-4 li {
+  list-style-type: disc;
+  font-size: 19px;
+}
+
+.step,
+.benefit {
+  display: flex;
+  flex-direction: column;
+  line-height: 40px;
+  justify-content: center;
+  gap: 30px;
+  width: 450px;
+  min-width: 300px;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.13);
+  text-align: center;
+}
+
+.benefit1,
+.benefit2,
+.benefit3 {
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.849);
+  transition: 0.5s;
+}
+
+.benefit1 h3,
+.benefit2 h3,
+.benefit3 h3 {
+  font-size: 30px;
+}
+
+.benefit1:hover,
+.benefit2:hover,
+.benefit3:hover {
+  transform: translateY(-10px);
+  transition: 0.5s;
+}
+
+.benefit1 {
+  background: linear-gradient(rgba(0, 0, 0, 0.918), rgba(0, 110, 255, 0.568)),
+    url(Images/technicians.jpg);
+  background-position: center;
+  background-size: cover;
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  line-height: 40px;
+  justify-content: center;
+  gap: 40px;
+  min-width: 300px;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.849);
+  text-align: center;
+  color: white;
+  transition: 0.5s;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.benefit2 {
+  background: linear-gradient(rgba(0, 0, 0, 0.918), rgba(0, 110, 255, 0.568)),
+    url(Images/turnaround.jpg);
+  background-position: center;
+  background-size: cover;
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  line-height: 40px;
+  justify-content: center;
+  gap: 40px;
+  min-width: 300px;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.849);
+  text-align: center;
+  color: white;
+  transition: 0.5s;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.benefit3 {
+  background: linear-gradient(rgba(0, 0, 0, 0.918), rgba(0, 110, 255, 0.568)),
+    url(Images/warranty.jpg);
+  background-position: center;
+  background-size: cover;
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  line-height: 40px;
+  justify-content: center;
+  gap: 40px;
+  min-width: 300px;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.849);
+  text-align: center;
+  color: white;
+  transition: 0.5s;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.why-choose-us {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(
+      rgba(108, 123, 172, 0.959),
+      rgba(34, 31, 31, 0.89)
+    ),
+    url(Images/phonerepairwhy.jpg);
+  background-position: center;
+  background-size: cover;
+}
+
+.why-choose-us-h2 {
+  font-size: 40px;
+  color: white;
+  opacity: 0;
+  transform: translateY(40px);
+  text-align: center;
+}
+
+.why-choose-us-h2.reveal {
+  opacity: 1;
+  transition: 1.5s;
+  transform: translateY(0);
+}
+
+.why-choose-us span {
+  color: blue;
+  -webkit-text-stroke: 0.8px #fff;
+  font-size: 50px;
+}
+
+.sticky-book {
+  position: fixed;
+  bottom: 20px;
+  right: 10px;
+  border-radius: 10%;
+  background: #00bcd4;
+  color: white;
+  text-align: center;
+  font-size: 1.1rem;
+  padding: 1rem;
+  font-weight: bold;
+  z-index: 111;
+  transition: 0.3s;
+}
+
+.sticky-book:hover {
+  background-color: #0097a7;
+  box-shadow: 1px 1px 10px rgb(0, 0, 0);
+  transition: 0.3s;
+}
+
+footer {
+  background-color: #111;
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 800px) {
+  /* Mobile Menu */
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-links div {
+    background: #8679fa;
+    font-size: 17px;
+    font-weight: bold;
+    min-height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0 0 0 20px;
+    border-bottom: 1px solid white;
+
+  }
+  .nav-links div:hover{
+    background-color: rgba(0, 0, 0, 0.863) ;
+}
+
+  .nav-links {
+    opacity: 0;
+    display: none;
+    transition: 0.2s;
+    gap: 45px;
+    top: 70px;
+    right: 0;
+    width: 40%;
+    border-radius: 0 0 0 20px;
+  }
+  .nav-links.active {
+    position: fixed;
+    flex-direction: column;
+    z-index: 200;
+    opacity: 1;
+    min-height: 40vh;
+    align-items: center;
+    text-align: center;
+    background: #8679fa;
+    display: block;
+    animation: slideIn 0.5s ease forwards;
+    justify-content: space-evenly;
+  }
+
+  @keyframes slideIn {
+    from {
+    opacity: 0;
+    transform: translateY(-5%);
+    }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+    }
+}
+
+@media (max-width: 510px) {
+  /* Mobile Menu */
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-links div {
+    background: #8679fa;
+    font-size: 17px;
+    font-weight: bold;
+    min-height: 10vh;
+    display: flex;
+    justify-content: center;
+    border-radius: 0 0 0 20px;
+    border-bottom: 1px solid white;
+    align-items: center;
+  }
+  .nav-links div:hover{
+    background-color: rgba(0, 0, 0, 0.863) ;
+}
+
+  .nav-links {
+    opacity: 0;
+    display: none;
+    transition: 0.2s;
+    gap: 45px;
+    top: 70px;
+    right: 0;
+    width: 40%;
+    border-radius: 0 0 0 20px;
+  }
+  .nav-links.active {
+    position: fixed;
+    flex-direction: column;
+    z-index: 200;
+    opacity: 1;
+    min-height: 40vh;
+    align-items: center;
+    text-align: center;
+    background: #8679fa;
+    display: block;
+    animation: slideIn 0.5s ease forwards;
+    justify-content: space-evenly;
+  }
+  .hero-content {
+    background: linear-gradient(rgba(255, 255, 255, 0), rgba(0, 204, 255, 0.418));
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+    min-height: fit-content;
+    gap: 100px;
+    row-gap: 100px;
+    align-items: center;
+    padding: 70px 30px;
+  }
+  
+  #img1 {
+    opacity: 0;
+    min-width: 400px;
+    width: 400px;
+    height: max-content;
+    border-radius: 30px;
+    transition: 0.5s;
+    animation: scaleIn 2s forwards;
+    animation-delay: 0.5s;
+  }
+
+  img #img1:hover {
+    transform: translateY(15px);
+    transition: 0.5s;
+  }
+
+  .benefit1, .benefit2, .benefit3{
+    width: 400px;
+  }
+}
+
+@media (max-width: 450px) {
+
+  #img1 {
+    opacity: 0;
+    min-width: 350px;
+    width: 350px;
+    height: max-content;
+    border-radius: 30px;
+    transition: 0.5s;
+    animation: scaleIn 2s forwards;
+    animation-delay: 0.5s;
+  }
+
+  img #img1:hover {
+    transform: translateY(15px);
+    transition: 0.5s;
+  }
+
+  .benefit1, .benefit2, .benefit3{
+    width: 350px;
+  }
+
+  .hero1-content {
+    border-radius: 10px;
+    animation: scaleIn 1.5s;
+    height: min-content;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+  }
+
+  .hero1-content h2 {
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 1s;
+    font-size: 45px;
+    width: 320px;
+  }
+
+  .hero1-content span {
+    color: rgb(0, 89, 255);
+    font-size: 48px;
+  }
+
+  .hero1-content p {
+    width: 350px;
+  }
+}
+
+@media (max-width: 350px) {
+  #img1 {
+    opacity: 0;
+    min-width: 300px;
+    width: 300px;
+    height: max-content;
+    border-radius: 30px;
+    transition: 0.5s;
+    animation: scaleIn 2s forwards;
+    animation-delay: 0.5s;
+  }
+
+  img #img1:hover {
+    transform: translateY(15px);
+    transition: 0.5s;
+  }
+
+  .benefit1, .benefit2, .benefit3{
+    width: 300px;
+  }
+
+  .hero1-content {
+    border-radius: 10px;
+    animation: scaleIn 1.5s;
+    height: min-content;
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    padding-left: 20px;
+  }
+
+  .hero1-content h2 {
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 1s;
+    font-size: 35px;
+    width: 300px;
+  }
+
+  .hero1-content span {
+    color: rgb(0, 89, 255);
+    font-size: 40px;
+  }
+
+  .hero1-content p {
+    width: 300px;
+  }
+}
+

@@ -1,0 +1,535 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f1ecec;
+  color: #222020;
+  line-height: 1.6;
+}
+
+header {
+  background: #111;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 16px;
+  font-weight: bold;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #00bcd4;
+}
+
+/* Hamburger icon */
+.hamburger {
+  width: 25px;
+  height: 15px;
+  position: relative;
+  cursor: pointer;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hamburger span {
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: 0.4s ease;
+}
+/* Animate to X */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(2px, 4px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -7px);
+}
+.content {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  border: 1px solid black;
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+  padding: 30px 70px;
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.493),
+    rgba(5, 81, 247, 0.842)
+  );
+  box-shadow: 1px 12px 10px rgba(0, 0, 0, 0.596);
+}
+
+#about {
+  min-height: 90vh;
+  background: linear-gradient(rgba(36, 68, 109, 0.932), rgba(1, 1, 1, 0.884)),
+    url(Images/phonerepair2.jpeg);
+  background-position: center;
+  background-size: cover;
+  color: white;
+}
+
+#about h2 {
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.about-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.about-text {
+  flex: 2;
+}
+
+.about-text ul {
+  margin-top: 2rem;
+  padding-left: 1.5rem;
+}
+
+.about-text ul li {
+  margin-bottom: 0.5rem;
+  list-style: none;
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+.about-text ul li::before {
+  content: "✔️";
+  position: absolute;
+  left: 0;
+}
+
+.testimonials h2 {
+  font-size: 45px;
+  text-align: center;
+}
+
+.testimonials {
+  margin-top: 30px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.brands {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 30px;
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.377),
+    rgba(91, 171, 236, 0.664)
+  );
+}
+
+.brands h2 {
+  font-size: 30px;
+}
+
+.brands p {
+  font-size: 17px;
+  margin-bottom: 40px;
+}
+
+.brand-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 50px;
+  padding-top: 1rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.brandlist1{
+  gap: 50px;
+  flex-wrap: wrap;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.brandcont{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+}
+
+.brandlist2{
+  display: none;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+}
+
+.brandlist2.inview{
+  display: flex;
+}
+
+.brand-list span {
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 500px;
+  font-weight: bold;
+  font-size: 25px;
+}
+
+.brand-list .brand1 {
+  background: linear-gradient(rgba(1, 1, 1, 0.767), rgba(0, 102, 255, 0.555)),
+    url(Images/Apple.jpg);
+  background-position: center;
+  background-size: cover;
+  width: 200px;
+  height: 300px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.829);
+  transition: 0.5s;
+}
+
+.brand-list .brand2 {
+  background: linear-gradient(rgba(1, 1, 1, 0.767), rgba(0, 102, 255, 0.555)),
+    url(Images/Samsung.jpg);
+  background-position: left;
+  background-size: cover;
+  width: 200px;
+  height: 300px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.829);
+  transition: 0.5s;
+}
+
+.brand-list .brand3 {
+  background: linear-gradient(rgba(1, 1, 1, 0.767), rgba(0, 102, 255, 0.555)),
+    url(Images/infinix.jpg);
+  background-position: left;
+  background-size: cover;
+  width: 200px;
+  height: 300px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.829);
+  transition: 0.5s;
+}
+
+.brand-list .brand4 {
+  background: linear-gradient(rgba(1, 1, 1, 0.767), rgba(0, 102, 255, 0.555)),
+    url(Images/Tecno.jpg);
+  background-position: right;
+  background-size: cover;
+  width: 200px;
+  height: 300px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.829);
+  transition: 0.5s;
+}
+
+.brand-list .brand5 {
+  background: linear-gradient(rgba(1, 1, 1, 0.767), rgba(0, 102, 255, 0.555)),
+    url(Images/Huawei.jpg);
+  background-position: left;
+  background-size: cover;
+  width: 200px;
+  height: 300px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.829);
+  transition: 0.5s;
+}
+
+.brand-list .brand6 {
+  background: linear-gradient(rgba(1, 1, 1, 0.767), rgba(0, 102, 255, 0.555)),
+    url(Images/Oppo.jpg);
+  background-position: right;
+  background-size: cover;
+  width: 200px;
+  height: 300px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.829);
+  transition: 0.5s;
+}
+
+.brand-list .brand7 {
+  background: linear-gradient(rgba(1, 1, 1, 0.767), rgba(0, 102, 255, 0.555)),
+    url(Images/Xiaomi.jpg);
+  background-position: left;
+  background-size: cover;
+  width: 200px;
+  height: 300px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.829);
+  transition: 0.5s;
+}
+
+.brand-list .brand8 {
+  background: linear-gradient(rgba(1, 1, 1, 0.767), rgba(0, 102, 255, 0.555)),
+    url(Images/Itel.jpg);
+  background-position: left;
+  background-size: cover;
+  width: 200px;
+  height: 300px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.829);
+  transition: 0.5s;
+}
+
+.brand1:hover,
+.brand3:hover,
+.brand2:hover,
+.brand4:hover,
+.brand5:hover,
+.brand6:hover,
+.brand8:hover,
+.brand7:hover,
+button:hover {
+  transform: scale(1.1);
+  transition: 0.5s;
+}
+
+button:hover{
+  color: white;
+}
+
+button{
+  border: 2px solid rgb(0, 110, 255);
+  position: relative;
+  transition: 0.3s;
+  background: rgba(241, 158, 5, 0);
+  font-weight: bold;
+  font-size: 16px;
+  height: fit-content;
+  padding: 15px 10px;
+  align-self: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+button::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: rgba(0, 102, 255, 0.753);
+  transition: width 0.25s;
+  z-index: -1;
+}
+
+button:hover::before{
+  width: 100%;
+
+}
+
+.content {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.light-bg {
+  background-color: #fff;
+}
+
+
+footer {
+  background-color: #111;
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  color: white;
+  font-weight: bold;
+  padding: 0.75rem 1.2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+.whatsapp-float:hover {
+  background-color: #128C7E;
+}
+
+
+@media (max-width: 800px) {
+  /* Mobile Menu */
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-links div {
+    background: #8679fa;
+    font-size: 17px;
+    font-weight: bold;
+    min-height: 10vh;
+    display: flex;
+    justify-content: center;
+    border-radius: 0 0 0 20px;
+    border-bottom: 1px solid white;
+    align-items: center;
+  }
+  .nav-links div:hover{
+    background-color: rgba(0, 0, 0, 0.863) ;
+}
+
+  .nav-links {
+    opacity: 0;
+    display: none;
+    transition: 0.2s;
+    gap: 45px;
+    top: 70px;
+    right: 0;
+    width: 40%;
+    border-radius: 0 0 0 20px;
+  }
+  .nav-links.active {
+    position: fixed;
+    flex-direction: column;
+    z-index: 200;
+    opacity: 1;
+    min-height: 40vh;
+    align-items: center;
+    text-align: center;
+    background: #8679fa;
+    display: block;
+    animation: slideIn 0.5s ease forwards;
+    justify-content: space-evenly;
+  }
+
+  @keyframes slideIn {
+    from {
+    opacity: 0;
+    transform: translateY(-15%);
+    }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+    }
+}
+
+@media (max-width: 510px) {
+  /* Mobile Menu */
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-links div {
+    background: #8679fa;
+    font-size: 17px;
+    font-weight: bold;
+    min-height: 10vh;
+    display: flex;
+    justify-content: center;
+    border-radius: 0 0 0 20px;
+    border-bottom: 1px solid white;
+    align-items: center;
+  }
+  .nav-links div:hover{
+    background-color: rgba(0, 0, 0, 0.863) ;
+}
+
+  .nav-links {
+    opacity: 0;
+    display: none;
+    transition: 0.2s;
+    gap: 45px;
+    top: 70px;
+    right: 0;
+    width: 40%;
+    border-radius: 0 0 0 20px;
+  }
+  .nav-links.active {
+    position: fixed;
+    flex-direction: column;
+    z-index: 200;
+    opacity: 1;
+    min-height: 40vh;
+    align-items: center;
+    text-align: center;
+    background: #8679fa;
+    display: block;
+    animation: slideIn 0.5s ease forwards;
+    justify-content: space-evenly;
+  }
+}
